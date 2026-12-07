@@ -31,8 +31,18 @@ export function ExperienceTimeline({ entries }: ExperienceTimelineProps) {
             role={entry.role}
             company={entry.company}
             companyUrl={entry.url}
+            companyLinkedinUrl={entry.linkedinUrl}
             location={entry.location}
           >
+            {entry.stack.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {entry.stack.map((tech) => (
+                  <Badge key={tech} className="text-[11px]">
+                    {tech}
+                  </Badge>
+                ))}
+              </div>
+            ) : null}
             {entry.projects.map((project) => (
               <details
                 key={project.slug}

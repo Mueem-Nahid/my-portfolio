@@ -30,7 +30,12 @@ export function PageShell({ profile, children }: PageShellProps) {
       >
         Skip to content
       </a>
-      <Navbar name={shortName} items={NAV_ITEMS} cta={NAV_CTA} />
+      <Navbar
+        name={shortName}
+        items={NAV_ITEMS}
+        cta={NAV_CTA}
+        githubUrl={profile.socials.github}
+      />
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
         {children}
       </main>

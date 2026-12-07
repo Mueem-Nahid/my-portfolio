@@ -1,6 +1,7 @@
-import { Button } from "@/components/atoms/Button";
+import NextLink from "next/link";
+import { BrandIcon } from "@/components/atoms/BrandIcon";
 import { MobileMenu } from "@/components/molecules/MobileMenu";
-import { NavLink } from "@/components/molecules/NavLink";
+import { PrimaryNav } from "@/components/molecules/PrimaryNav";
 import { ScrollToTopLink } from "@/components/molecules/ScrollToTopLink";
 
 export type NavItem = {
@@ -13,42 +14,50 @@ type NavbarProps = {
   items: NavItem[];
   /** Persistent nav-level CTA (§4.3) — exactly one, scrolls to #services */
   cta?: NavItem;
+  githubUrl?: string;
 };
 
-/** Sticky glass nav — inline links on sm+, hamburger menu below that. */
-export function Navbar({ name, items, cta }: NavbarProps) {
+/**
+ * Sticky glass header. Desktop: wordmark · floating section pill (centered)
+ * · GitHub, CTA. Below lg: wordmark · round menu.
+ */
+export function Navbar({ name, items, cta, githubUrl }: NavbarProps) {
   return (
-    <header id="top" className="glass sticky top-0 z-50 border-x-0 border-t-0">
+    <header id="top" className="glass-band sticky top-0 z-50 border-b border-line">
       <nav
         aria-label="Primary"
-        className="mx-auto flex min-h-14 w-full max-w-6xl items-center justify-between gap-x-4 px-4 py-2 sm:px-6"
+        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
       >
-        <ScrollToTopLink className="shrink-0 text-sm font-semibold tracking-tight text-ink">
+        <ScrollToTopLink className="shrink-0 justify-self-start whitespace-nowrap rounded-md text-[15px] font-semibold tracking-tight text-ink transition-colors hover:text-signal">
           {name}
         </ScrollToTopLink>
-        {/* Desktop: inline links + CTA */}
-        <div className="hidden flex-wrap items-center gap-x-1 gap-y-2 sm:flex">
-          <ul className="flex flex-wrap items-center justify-end gap-x-1">
-            {items.map((item) => (
-              <li key={item.href}>
-                <NavLink href={item.href}>{item.label}</NavLink>
-              </li>
-            ))}
-          </ul>
-          {cta ? (
-            <Button href={cta.href} variant="primary" size="sm" className="ml-2">
-              {cta.label}
-            </Button>
-          ) : null}
+
+        <div className="hidden lg:block">
+          <PrimaryNav items={items} />
         </div>
-        {/* Mobile: persistent CTA + hamburger */}
-        <div className="flex items-center gap-2 sm:hidden">
-          {cta ? (
-            <Button href={cta.href} variant="primary" size="sm">
-              {cta.label}
-            </Button>
+
+        <div className="flex items-center gap-2 justify-self-end">
+          {githubUrl ? (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mr-1 hidden items-center gap-1.5 rounded-full px-2 py-1.5 text-sm text-muted transition-colors hover:text-ink lg:inline-flex"
+            >
+              <BrandIcon brand="github" size={15} />
+              <span className="sr-only xl:not-sr-only">GitHub</span>
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
           ) : null}
-          <MobileMenu items={items} />
+          {cta ? (
+            <NextLink
+              href={cta.href}
+              className="hidden h-9 items-center whitespace-nowrap rounded-full bg-warm px-4 text-sm font-semibold text-canvas shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-10px_rgba(242,166,90,0.7)] transition-colors hover:bg-warm/90 lg:inline-flex"
+            >
+              {cta.label}
+            </NextLink>
+          ) : null}
+          <MobileMenu items={items} cta={cta} />
         </div>
       </nav>
     </header>
