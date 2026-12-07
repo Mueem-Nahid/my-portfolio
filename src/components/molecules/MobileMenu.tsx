@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import NextLink from "next/link";
 import { Menu, X } from "lucide-react";
 import { Icon } from "@/components/atoms/Icon";
 import { NavLink } from "@/components/molecules/NavLink";
@@ -8,18 +9,30 @@ import type { NavItem } from "@/components/organisms/Navbar";
 
 type MobileMenuProps = {
   items: NavItem[];
+  cta?: NavItem;
 };
 
 /**
- * Hamburger menu for <sm viewports — the six inline links would otherwise
- * wrap the sticky header into 2–3 rows. Closes on navigate or Escape.
+ * Round glass menu button for <lg viewports, opening a glass sheet with the
+ * section links and the CTA. Closes on navigate, Escape or an outside tap.
  */
-export function MobileMenu({ items }: MobileMenuProps) {
+export function MobileMenu({ items, cta }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open]);
 
   return (
     <div
-      className="relative sm:hidden"
+      ref={rootRef}
+      className="relative lg:hidden"
       onKeyDown={(e) => {
         if (e.key === "Escape") setOpen(false);
       }}
@@ -27,26 +40,41 @@ export function MobileMenu({ items }: MobileMenuProps) {
       <button
         type="button"
         aria-expanded={open}
+        aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex size-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:border-warm/50"
+        className="glass-pill inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-white/[0.08]"
       >
-        <Icon icon={open ? X : Menu} size={20} />
+        <Icon icon={open ? X : Menu} size={18} />
       </button>
       {open ? (
-        <ul className="absolute top-full right-0 z-50 mt-2 w-56 rounded-xl border border-line bg-panel p-2 shadow-xl">
-          {items.map((item) => (
-            <li key={item.href}>
-              <NavLink
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="block min-h-11 px-3 py-3 text-base"
-              >
-                {item.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+        <div
+          id="mobile-menu"
+          className="glass-pill glass-dense absolute top-full right-0 z-50 mt-3 w-64 rounded-3xl p-2"
+        >
+          <ul>
+            {items.map((item) => (
+              <li key={item.href}>
+                <NavLink
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="block min-h-11 rounded-2xl px-4 py-3 text-base hover:bg-white/[0.06]"
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          {cta ? (
+            <NextLink
+              href={cta.href}
+              onClick={() => setOpen(false)}
+              className="mt-2 flex min-h-11 items-center justify-center rounded-full bg-warm px-4 text-sm font-semibold text-canvas transition-colors hover:bg-warm/90"
+            >
+              {cta.label}
+            </NextLink>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

@@ -99,8 +99,49 @@ body {
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
     background-color: var(--bg-glass);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    @apply backdrop-blur-[16px];
+  }
+}
+
+/* Header glass — two layers. The band is a faint tinted sheet across the
+   top of the viewport; pills float on it as brighter, lifted glass with a
+   lit top edge. Solid fallbacks when backdrop-filter is unsupported. */
+.glass-band {
+  background-color: var(--bg-glass-fallback);
+}
+
+.glass-pill {
+  background-color: #1a2438;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 30px -14px rgba(0, 0, 0, 0.7);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-band {
+    background-color: transparent;
+    background-image: linear-gradient(
+      100deg,
+      rgba(52, 211, 153, 0.09) 0%,
+      rgba(11, 18, 32, 0.55) 38%,
+      rgba(11, 18, 32, 0.55) 70%,
+      rgba(242, 166, 90, 0.06) 100%
+    );
+    /* Via Tailwind utilities: a raw backdrop-filter declaration is dropped
+       by the CSS build, the utility's var-based form survives. */
+    @apply backdrop-blur-[18px] backdrop-saturate-[1.4];
+  }
+
+  .glass-pill {
+    background-color: rgba(255, 255, 255, 0.045);
+    @apply backdrop-blur-[20px] backdrop-saturate-150;
+  }
+
+  /* Dropdown sheets sit over body text, so they need far more frost to stay legible */
+  .glass-pill.glass-dense {
+    background-color: rgba(18, 27, 46, 0.86);
+    @apply backdrop-blur-[28px];
   }
 }
 
