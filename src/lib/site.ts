@@ -3,12 +3,13 @@ import { execSync } from "node:child_process";
 let cached: string | null | undefined;
 
 /**
- * Site "last updated" = date of the latest commit. Evaluated once per
- * process and baked into static pages at build time. Null when git is
+ * Site "last updated" = date of the latest commit, baked into static pages
+ * at build time. Cached per process in production only — in dev the server
+ * outlives many commits, so it re-reads git on each render. Null when git is
  * unavailable — callers must hide the line rather than guess a date.
  */
 export function getLastUpdated(): string | null {
-  if (cached !== undefined) return cached;
+  if (cached !== undefined && process.env.NODE_ENV === "production") return cached;
   try {
     const out = execSync("git log -1 --format=%cs", {
       encoding: "utf8",

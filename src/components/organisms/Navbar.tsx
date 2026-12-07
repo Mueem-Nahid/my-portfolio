@@ -1,6 +1,5 @@
 import NextLink from "next/link";
 import { BrandIcon } from "@/components/atoms/BrandIcon";
-import { LocalTimeChip } from "@/components/molecules/LocalTimeChip";
 import { MobileMenu } from "@/components/molecules/MobileMenu";
 import { PrimaryNav } from "@/components/molecules/PrimaryNav";
 import { ScrollToTopLink } from "@/components/molecules/ScrollToTopLink";
@@ -16,9 +15,6 @@ type NavbarProps = {
   /** Persistent nav-level CTA (§4.3) — exactly one, scrolls to #services */
   cta?: NavItem;
   githubUrl?: string;
-  /** City shown in the local-time chip, e.g. "Dhaka" */
-  city?: string;
-  timeZone?: string;
 };
 
 function initials(name: string) {
@@ -32,9 +28,9 @@ function initials(name: string) {
 
 /**
  * Sticky glass header. Desktop: wordmark · floating section pill (centered)
- * · GitHub, local time, CTA. Below lg: wordmark · time chip · round menu.
+ * · GitHub, CTA. Below lg: wordmark · round menu.
  */
-export function Navbar({ name, items, cta, githubUrl, city, timeZone }: NavbarProps) {
+export function Navbar({ name, items, cta, githubUrl }: NavbarProps) {
   return (
     <header id="top" className="glass-band sticky top-0 z-50 border-b border-line">
       <nav
@@ -69,9 +65,6 @@ export function Navbar({ name, items, cta, githubUrl, city, timeZone }: NavbarPr
               <span className="sr-only xl:not-sr-only">GitHub</span>
               <span className="sr-only"> (opens in new tab)</span>
             </a>
-          ) : null}
-          {city && timeZone ? (
-            <LocalTimeChip city={city} timeZone={timeZone} className="hidden min-[380px]:inline-flex" />
           ) : null}
           {cta ? (
             <NextLink

@@ -35,8 +35,6 @@ export function PageShell({ profile, children }: PageShellProps) {
         items={NAV_ITEMS}
         cta={NAV_CTA}
         githubUrl={profile.socials.github}
-        city={profile.location.split(",")[0]}
-        timeZone="Asia/Dhaka"
       />
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
         {children}
