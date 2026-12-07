@@ -1,13 +1,11 @@
 import { Heading } from "@/components/atoms/Heading";
 import { Link } from "@/components/atoms/Link";
-import { Reveal } from "@/components/atoms/Reveal";
 import { Text } from "@/components/atoms/Text";
 import { BentoGrid } from "@/components/organisms/BentoGrid";
 import { ContactSection } from "@/components/organisms/ContactSection";
 import { ExperienceTimeline } from "@/components/organisms/ExperienceTimeline";
 import { FAQSection } from "@/components/organisms/FAQSection";
-import { HeroPortrait } from "@/components/organisms/HeroPortrait";
-import { HeroStatusCard } from "@/components/organisms/HeroStatusCard";
+import { HeroSection } from "@/components/organisms/HeroSection";
 import { LabSection } from "@/components/organisms/LabSection";
 import { ServicesGrid } from "@/components/organisms/ServicesGrid";
 import { StackSection } from "@/components/organisms/StackSection";
@@ -57,42 +55,7 @@ export default function Home() {
           ),
         }}
       />
-      <section
-        id="hero"
-        aria-label="Introduction"
-        className="pt-10 pb-16 sm:pt-20 sm:pb-24"
-      >
-        <Reveal>
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
-            <HeroPortrait
-              name={profile.name}
-              className="w-40 sm:w-56 lg:order-last lg:w-full"
-            />
-            <div className="flex min-w-0 flex-col items-start gap-6">
-              <HeroStatusCard
-                statusLine={profile.statusLine}
-                location={profile.location}
-                currentlyLine={profile.currentlyLine}
-                responseTime={profile.responseTime}
-              />
-              <div>
-                <Heading as="h1" size="xl">
-                  {profile.name}
-                </Heading>
-                <Text size="lg" className="mt-2">
-                  {profile.title}
-                </Text>
-                <Text size="sm" tone="muted" className="mt-1">
-                  Senior Fullstack Engineer · building toward AI/ML engineering
-                </Text>
-              </div>
-              <Text tone="muted" className="max-w-prose">
-                {profile.tagline}
-              </Text>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+      <HeroSection profile={profile} />
 
       <section
         id="work"
