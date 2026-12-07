@@ -70,6 +70,10 @@ const experienceSchema = z.object({
   location: z.string(),
   /** Company website — the name becomes an external link when set */
   url: z.string().default(""),
+  /** Company LinkedIn page — rendered as an icon link next to the name */
+  linkedinUrl: z.string().default(""),
+  /** Role-level tech, shown as badges when the role has no linked projects */
+  stack: z.array(z.string()).default([]),
   projectSlugs: z.array(z.string()).default([]),
 });
 

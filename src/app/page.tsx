@@ -87,7 +87,8 @@ export default function Home() {
         </Heading>
         <Text tone="muted" className="mb-8 max-w-prose">
           Production systems shipped for Japanese clients at Brand Cloud Inc,
-          plus earlier work at W3 Engineers.
+          plus earlier work at W3 Engineers. Now building fintech
+          microservices with Flask and Python at NexDigital Technologies.
         </Text>
         <BentoGrid projects={projects} />
       </section>

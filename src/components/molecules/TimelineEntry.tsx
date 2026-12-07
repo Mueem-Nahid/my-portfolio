@@ -1,3 +1,4 @@
+import { BrandIcon } from "@/components/atoms/BrandIcon";
 import { Heading } from "@/components/atoms/Heading";
 import { Link } from "@/components/atoms/Link";
 import { Text } from "@/components/atoms/Text";
@@ -9,6 +10,8 @@ type TimelineEntryProps = {
   company: string;
   /** Company website — the name opens in a new tab when set */
   companyUrl?: string;
+  /** Company LinkedIn page — shown as an icon link after the name */
+  companyLinkedinUrl?: string;
   location: string;
   /** Expandable project detail (rendered by the organism) */
   children?: React.ReactNode;
@@ -20,6 +23,7 @@ export function TimelineEntry({
   role,
   company,
   companyUrl,
+  companyLinkedinUrl,
   location,
   children,
 }: TimelineEntryProps) {
@@ -33,8 +37,20 @@ export function TimelineEntry({
           {role}
         </Heading>
         <Text tone="muted" size="sm" className="mt-1">
-          {companyUrl ? <Link href={companyUrl}>{company}</Link> : company} ·{" "}
-          {location}
+          {companyUrl ? <Link href={companyUrl}>{company}</Link> : company}
+          {companyLinkedinUrl ? (
+            <>
+              {" "}
+              <Link
+                href={companyLinkedinUrl}
+                ariaLabel={`${company} on LinkedIn`}
+                className="inline-flex translate-y-[2px] no-underline"
+              >
+                <BrandIcon brand="linkedin" size={13} />
+              </Link>
+            </>
+          ) : null}{" "}
+          · {location}
         </Text>
         {children ? <div className="mt-4 space-y-2">{children}</div> : null}
       </div>
