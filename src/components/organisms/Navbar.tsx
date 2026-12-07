@@ -17,15 +17,6 @@ type NavbarProps = {
   githubUrl?: string;
 };
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toLowerCase();
-}
-
 /**
  * Sticky glass header. Desktop: wordmark · floating section pill (centered)
  * · GitHub, CTA. Below lg: wordmark · round menu.
@@ -37,16 +28,8 @@ export function Navbar({ name, items, cta, githubUrl }: NavbarProps) {
         aria-label="Primary"
         className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
       >
-        <ScrollToTopLink className="group inline-flex shrink-0 items-center gap-2.5 justify-self-start rounded-full">
-          <span
-            aria-hidden="true"
-            className="glass-pill inline-flex size-9 items-center justify-center rounded-full text-[13px] font-bold tracking-tight text-signal transition-colors group-hover:text-ink"
-          >
-            {initials(name)}
-          </span>
-          <span className="whitespace-nowrap text-[15px] font-semibold tracking-tight text-ink">
-            {name}
-          </span>
+        <ScrollToTopLink className="shrink-0 justify-self-start whitespace-nowrap rounded-md text-[15px] font-semibold tracking-tight text-ink transition-colors hover:text-signal">
+          {name}
         </ScrollToTopLink>
 
         <div className="hidden lg:block">
